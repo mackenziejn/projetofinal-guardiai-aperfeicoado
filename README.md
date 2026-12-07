@@ -270,6 +270,9 @@ dio-agent/
     ├── glossary.md          Glossário de termos
     └── youcom-mcp.md        Como conectar a busca do You.com
 ```
+## Testes feitos no GuardiAi pelo VS Code com o Hermes-Agent.
+
+Todas as informações e os dados inseridos neste projeto são fictícios e destinados apenas para fins de estudo.
 
 ---
 
