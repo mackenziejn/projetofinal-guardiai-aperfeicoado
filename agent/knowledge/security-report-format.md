@@ -36,6 +36,7 @@ A severidade vem sempre desta tabela, nunca de impressão pessoal.
 4. **Prioridade:** ordene os achados do mais grave para o menos grave. Em empate, vem primeiro o que é mais fácil de corrigir.
 5. **Nunca** inclua IP público, domínio, senha, chave ou token no relatório.
 6. **Incerteza sobre camadas externas.** Se o sistema está exposto à internet e não há evidência de bloqueio externo (como o firewall do provedor), use probabilidade **Alta** e marque a severidade como **provisória**. Use o mesmo critério em todos os achados do mesmo sistema. Só reduza a probabilidade com evidência de que existe o bloqueio.
+7. **Controle ausente (firewall, backup, monitoramento, atualização).** É uma camada de defesa que amplifica outros riscos. Use impacto **Médio**, a menos que a evidência mostre que a falta do controle, sozinha, causa acesso indevido, perda de dados ou parada. Não herde o impacto de outro achado: o mesmo dano não é contado duas vezes.
 
 ## Modelo de achado
 

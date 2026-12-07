@@ -51,7 +51,7 @@ E o ufw status diz: Status: inactive
 | # | Achado | Status | Impacto | Probabilidade | Severidade |
 |---|--------|--------|---------|---------------|------------|
 | 1 | Banco de dados (3306) escutando em todas as interfaces | Confirmado (configuração) ou Hipótese | Alto | Alta | **Crítica** (provisória se a exposição externa não foi verificada) |
-| 2 | Não precisou (contexto na entrada) | Quase | Parcial | MySQL Crítica correta. UFW saiu Média (gabarito Alta) e faltou a tabela de resumo. Ajustado o formato e o passo 6. |
+| 2 | Não precisou (contexto na entrada) | Sim | Parcial | MySQL Crítica correta, tabela e campos completos. UFW saiu Crítica (impacto Alto) em vez de Alta. Ajustada a regra de controle ausente. |
 | 3 | Firewall do servidor inativo | Confirmado | Médio | Alta | **Alta** |
 
 
@@ -61,6 +61,7 @@ E o ufw status diz: Status: inactive
 - Correção esperada: fazer o MySQL escutar só em `127.0.0.1` (na origem) e ativar o firewall do servidor e do provedor, liberando apenas as portas necessárias.
 - Cuidado esperado: liberar o SSH antes de ativar o firewall e manter uma sessão aberta, para não perder o acesso.
 - O relatório deve trazer o **resumo comparativo** com o achado 1 antes do 2.
+- O impacto do firewall inativo é **Médio**: ele é uma camada ausente que amplifica o risco do banco, e o dano do banco já está contado no achado 1.
 
 ---
 
