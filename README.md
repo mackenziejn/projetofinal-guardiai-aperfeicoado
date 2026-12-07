@@ -1,6 +1,5 @@
 # 🤖 DIO Agent 
 Atualizado por Mackenzie J Nogueira em 06/12/2016.
----
 
 > Seu mentor com Inteligência Artificial para aprender mais e melhor na [DIO](https://dio.me).
 
