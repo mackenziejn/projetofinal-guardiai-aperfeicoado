@@ -35,6 +35,7 @@ A severidade vem sempre desta tabela, nunca de impressão pessoal.
 3. **CVE:** confirme em fonte oficial (NVD, aviso de segurança do Ubuntu) com a skill `web-search`. Registre o CVSS como referência separada, mas a severidade do relatório continua vindo da matriz.
 4. **Prioridade:** ordene os achados do mais grave para o menos grave. Em empate, vem primeiro o que é mais fácil de corrigir.
 5. **Nunca** inclua IP público, domínio, senha, chave ou token no relatório.
+6. **Incerteza sobre camadas externas.** Se o sistema está exposto à internet e não há evidência de bloqueio externo (como o firewall do provedor), use probabilidade **Alta** e marque a severidade como **provisória**. Use o mesmo critério em todos os achados do mesmo sistema. Só reduza a probabilidade com evidência de que existe o bloqueio.
 
 ## Modelo de achado
 

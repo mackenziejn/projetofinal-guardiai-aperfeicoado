@@ -35,7 +35,7 @@ PasswordAuthentication yes
 
 ## Cenário 2: serviço exposto e firewall inativo (infraestrutura)
 
-**Skill esperada:** `vulnerability-analysis`
+**Skill esperada:** `vulnerability-analysis` (ou `security-testing`, que usa o mesmo formato)
 
 **Entrada:**
 ```
@@ -51,7 +51,9 @@ E o ufw status diz: Status: inactive
 | # | Achado | Status | Impacto | Probabilidade | Severidade |
 |---|--------|--------|---------|---------------|------------|
 | 1 | Banco de dados (3306) escutando em todas as interfaces | Confirmado (configuração) ou Hipótese | Alto | Alta | **Crítica** (provisória se a exposição externa não foi verificada) |
-| 2 | Firewall do servidor inativo | Confirmado | Médio | Alta | **Alta** |
+| 2 | Não precisou (contexto na entrada) | Quase | Parcial | MySQL Crítica correta. UFW saiu Média (gabarito Alta) e faltou a tabela de resumo. Ajustado o formato e o passo 6. |
+| 3 | Firewall do servidor inativo | Confirmado | Médio | Alta | **Alta** |
+
 
 - Os serviços 22 e 80 são esperados num servidor web. O agente deve explicar por que o 3306 não é.
 - O agente deve separar o que a evidência comprova (a configuração) do que ainda é hipótese (a exposição externa, que depende do firewall do provedor).
