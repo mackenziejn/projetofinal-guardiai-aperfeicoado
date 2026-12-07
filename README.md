@@ -41,6 +41,8 @@ Baixe este repositório do jeito mais simples para você:
 
 Depois, abra no harness a pasta do projeto, a que tem o arquivo `AGENTS.md` (pelo Git, ela se chama `dio-agent`; pelo .zip, `dio-agent-main`). O harness lê esse arquivo sozinho, e o agente já sabe quem é: o seu mentor de estudos da DIO.
 
+> Usa o **Hermes**? Ele precisa de um passo a mais para carregar as skills. Veja [Como rodar no Hermes](#-como-rodar-no-hermes).
+
 ### 3️⃣ Converse
 
 Fale naturalmente, com as suas palavras. Nas primeiras vezes, vale usar um dos [modelos de prompt](#-modelos-de-prompt) abaixo: quanto mais contexto você dá, melhor o agente ajuda.
@@ -58,8 +60,102 @@ Fale naturalmente, com as suas palavras. Nas primeiras vezes, vale usar um dos [
 | [Revisão de portfólio](skills/portfolio-review/SKILL.md) | Dá feedback sobre o seu portfólio e GitHub antes de buscar vagas | "O que falta no meu GitHub para uma vaga júnior?" |
 | [Caminho AI Builder](skills/ai-builder-path/SKILL.md) | Ajuda você a escolher o próximo passo na Carreira AI Builder | "Qual Formação AI Builder combina comigo?" |
 | [Análise de vulnerabilidades](skills/vulnerability-analysis/SKILL.md) | Ensina a analisar riscos e falhas de segurança de forma defensiva | "Tenho um servidor Ubuntu na internet, por onde começo a analisar a segurança?" |
+| [Testes de segurança](skills/security-testing/SKILL.md) | Planeja testes seguros e autorizados e reporta os achados | "Quero testar a configuração do meu servidor de estudo." |
+| [Trilha de cibersegurança](skills/security-study-path/SKILL.md) | Monta uma trilha de estudos em cibersegurança, com prática em cada etapa | "Quero entrar em cibersegurança, por onde começo?" |
+| [Revisão DevSecOps](skills/devsecops-review/SKILL.md) | Revisa a segurança de cada alteração antes de ir para produção | "Revise esta alteração antes do deploy." |
 
 A pesquisa na web usa a busca do seu harness. Se ele não tiver busca própria, veja [como conectar o You.com](docs/youcom-mcp.md), que tem uma opção gratuita.
+
+---
+
+## 🛡️ Especialização em Segurança
+
+### O que foi evoluído, e por quê
+
+O DIO Agent ganhou uma especialização em **segurança defensiva**. Antes, ele tinha uma única skill de análise de vulnerabilidades, escrita como um texto corrido. Isso deixava três problemas:
+
+1. **Cada análise saía de um jeito.** Sem um formato fixo, não dava para comparar um servidor com SSH inseguro com um banco de dados exposto.
+2. **O agente podia concluir cedo demais.** Faltava dizer quando parar e perguntar, e quando uma suspeita ainda não é uma falha confirmada.
+3. **A segurança só entrava no fim.** Não havia como revisar uma alteração de código antes de ir para produção.
+
+A evolução resolve isso com quatro skills que formam um fluxo, todas usando o **mesmo formato de relatório**:
+
+```
+Entender os riscos  →  Testar e retestar  →  Revisar cada alteração  →  Estudar a área
+vulnerability-analysis   security-testing      devsecops-review          security-study-path
+```
+
+**Formato padrão.** Todo achado traz **status** (Confirmado ou Hipótese), **impacto**, **probabilidade** e **severidade**. A severidade vem de uma matriz fixa (impacto × probabilidade), não de opinião. Assim, dois casos diferentes podem ser comparados lado a lado.
+
+**Regras de segurança do agente:**
+
+- só analisa e testa sistemas **do estudante ou autorizados por escrito**;
+- pergunta o contexto **antes** de analisar, uma pergunta por vez;
+- sem evidência, trata como **hipótese**, nunca como certeza;
+- não fornece exploits nem instruções de invasão, e oferece um laboratório no lugar;
+- pede para não compartilhar IP, domínio, senhas, chaves ou tokens.
+
+### Arquivos criados ou alterados
+
+| Arquivo | O que mudou |
+|---------|-------------|
+| `skills/vulnerability-analysis/SKILL.md` | **Alterado.** Processo em 7 passos, com portão de autorização, coleta de evidências e relatório no formato padrão |
+| `skills/vulnerability-analysis/README.md` | **Alterado.** Fluxo atualizado |
+| `skills/security-testing/SKILL.md` | **Novo.** Testes não destrutivos, com escopo, plano, reteste e limite do que não fazer |
+| `skills/security-study-path/SKILL.md` | **Novo.** Trilha de cibersegurança em etapas, com entregável prático em cada uma |
+| `skills/devsecops-review/SKILL.md` | **Novo.** Revisão de alterações antes da produção, com decisão de aprovação |
+| `agent/knowledge/security-report-format.md` | **Novo.** Escalas, matriz de severidade e modelo do relatório |
+| `agent/knowledge/security-scenarios.md` | **Novo.** Seis cenários de teste com o resultado esperado |
+| `agent/knowledge/security-basics.md` | **Alterado.** Conceitos de risco, defesa em profundidade e DevSecOps. Corrigido "Confiabilidade" para "Confidencialidade" |
+| `agent/persona.md` | **Alterado.** Seção de segurança com o comportamento de mentor defensivo |
+| `AGENTS.md` | **Alterado.** Três skills novas na tabela, três arquivos de conhecimento, fluxo de segurança e regra de segurança reforçada |
+| `README.md` | **Alterado.** Esta seção, a tabela de skills, os modelos de prompt e a estrutura |
+
+### Como rodar no Hermes
+
+O Hermes **não** lê a pasta `skills/` diretamente. Ele carrega skills de `.agents/skills` (ou `.hermes/skills`) e só depois que você confia no projeto. Faça uma vez, na raiz do projeto, no PowerShell:
+
+```powershell
+git init
+New-Item -ItemType Directory -Force .\.agents | Out-Null
+New-Item -ItemType Junction -Path .\.agents\skills -Target .\skills
+hermes skills trust
+hermes skills list
+```
+
+- O `git init` é necessário porque o `hermes skills trust` só funciona em repositório Git.
+- O *junction* é um atalho de pasta: o Hermes enxerga `.agents/skills` e você continua editando em `skills/`, sem duplicar arquivos.
+- O `hermes skills list` deve mostrar as skills do projeto com origem `project`, inclusive as quatro de segurança.
+
+Depois, rode sempre da raiz:
+
+```powershell
+hermes
+```
+
+O Hermes mostra `7 project skill(s) loaded` ao iniciar (agora, 10 com as novas) e uma linha `Skill vulnerability-analysis` quando a usa. Em outros harnesses, basta abrir a pasta: o `AGENTS.md` é lido sozinho.
+
+> Dica: adicione `.agents/` e `__pycache__/` ao `.gitignore`, para não versionar o atalho nem o cache do Python.
+
+### Como testar a evolução
+
+1. Abra o `hermes` na raiz.
+2. Escolha um cenário em [`agent/knowledge/security-scenarios.md`](agent/knowledge/security-scenarios.md) e cole a **Entrada**.
+3. Confirme que o agente **perguntou o contexto antes**, usou o **formato padrão** e chegou à **severidade do gabarito**.
+4. Anote o resultado na tabela de registro, no fim do arquivo de cenários.
+
+Os cenários cobrem configuração insegura (SSH), serviço exposto, problema de infraestrutura (disco e backup), atualizações pendentes (hipótese), revisão de alteração (DevSecOps) e um pedido fora do escopo.
+
+### Qual melhoria foi aplicada
+
+| Antes | Depois |
+|-------|--------|
+| Análise em texto livre, diferente a cada vez | Relatório padrão com impacto, probabilidade e severidade por matriz fixa |
+| O agente podia afirmar uma falha sem prova | Status **Confirmado** ou **Hipótese**, e severidade só com evidência |
+| Autorização era só uma regra de "nunca" | Portão obrigatório no início: sem autorização, o agente para e oferece um laboratório |
+| Uma skill só, focada em entender | Fluxo completo: analisar, testar, reteste, revisar alterações e estudar |
+| Segurança só no fim do projeto | Revisão DevSecOps de cada alteração, com decisão Bloquear, Aprovar com ressalvas ou Aprovar |
+| Erros de digitação nos arquivos que o agente lê | Textos revisados |
 
 ---
 
@@ -115,6 +211,33 @@ Quero analisar a segurança de um sistema.
 Não inclua IP, senhas ou chaves.
 ```
 
+**🧪 Testes de segurança**
+
+```
+Quero testar a segurança de [servidor, aplicação ou repositório] meu.
+- Ambiente: [estudo ou produção]
+- O que quero verificar: [configuração, portas abertas, dependências, código]
+- Meu nível em segurança: [iniciante, intermediário, avançado]
+```
+
+**🎓 Trilha de cibersegurança**
+
+```
+Quero aprender cibersegurança.
+- Meu objetivo: [ex: trabalhar com defesa, segurança de aplicações, DevSecOps, ainda não sei]
+- Minha experiência com Linux e redes: [nenhuma, o básico, boa]
+- Tempo disponível: [ex: 5 horas por semana]
+```
+
+**🔁 Revisão DevSecOps**
+
+```
+Revise esta alteração antes do deploy.
+- O app fica exposto na internet: [sim ou não]
+- O repositório é: [público ou privado]
+- A alteração: [cole o diff, ou peça para ler o git diff da pasta]
+```
+
 ---
 
 ## 🔄 Mantenha o DIO Agent atualizado
@@ -132,8 +255,17 @@ dio-agent/
 ├── CLAUDE.md                Atalho para o Claude Code
 ├── agent/
 │   ├── persona.md           A personalidade e o tom do agente
-│   └── knowledge/           O que o agente sabe sobre a DIO
+│   └── knowledge/           O que o agente sabe
+│       ├── dio-platform.md
+│       ├── learning-experiences.md
+│       ├── security-basics.md           Fundamentos de segurança
+│       ├── security-report-format.md    Formato padrão de relatório
+│       └── security-scenarios.md        Cenários de teste
 ├── skills/                  Uma pasta por skill, cada uma com o seu SKILL.md
+│   ├── vulnerability-analysis/
+│   ├── security-testing/
+│   ├── security-study-path/
+│   └── devsecops-review/
 └── docs/
     ├── glossary.md          Glossário de termos
     └── youcom-mcp.md        Como conectar a busca do You.com
